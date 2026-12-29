@@ -15,7 +15,7 @@ A modern financial management application built with React, TypeScript, and Vite
 
 ## Tech Stack
 
-- **Frontend**: React 18, TypeScript, Vite
+- **Frontend**: React 19, TypeScript, Vite
 - **Styling**: Tailwind CSS
 - **State Management**: Redux Toolkit
 - **Routing**: React Router
@@ -33,8 +33,8 @@ Language switching is available in the user interface, with automatic detection 
 
 ## Prerequisites
 
-- Node.js 18+
-- npm or yarn package manager
+- Node.js 20+
+- npm
 
 ## Installation
 
@@ -46,7 +46,7 @@ Language switching is available in the user interface, with automatic detection 
 
 2. Install dependencies:
    ```bash
-   npm install
+   npm ci
    ```
 
 3. Set up environment variables:
@@ -54,7 +54,9 @@ Language switching is available in the user interface, with automatic detection 
    cp .env.example .env
    ```
    
-   Configure the required environment variables in `.env`
+   Set `VITE_API_URL` to the backend API base URL (for local development,
+   `http://localhost:8080/api`) and set `VITE_GOOGLE_CLIENT_ID` if using Google
+   sign-in. Keep `.env` out of Git; it is ignored.
 
 4. Start the development server:
    ```bash
@@ -86,11 +88,21 @@ The application is configured for deployment on Firebase Hosting with custom dom
    firebase deploy
    ```
 
+## Restoring on a new device
+
+Clone this repository and the separate
+[Expensia Backend](https://github.com/rahul1238/Expensia-Backend) repository.
+Follow the backend README to configure MongoDB and backend credentials, then
+run `npm ci` and `npm run dev` here. Dependencies and build output are generated
+locally and are not stored in GitHub.
+
+The `main` branch contains the app. The `backup/local-2026-12-30` branch stores
+the local demo component work that was present when this repository was archived.
+
 ## Environment Variables
 
-- `VITE_API_BASE_URL` - Backend API base URL
+- `VITE_API_URL` - Backend API base URL, including `/api`
 - `VITE_GOOGLE_CLIENT_ID` - Google OAuth client ID
-- `VITE_FIREBASE_CONFIG` - Firebase configuration object
 
 ## Contributing
 
